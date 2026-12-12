@@ -21,7 +21,7 @@ body{transition:background-color .3s ease-out,color .3s ease-out}
 .theme:hover{border-color:var(--ink)}
 .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
 .theme .moon{display:none}:root[data-theme=dark] .theme .sun{display:none}:root[data-theme=dark] .theme .moon{display:block}
-:root[data-theme=dark] .lab .art{background:#efe9dd}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -47,8 +47,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 @media(max-width:640px){.links a:not(:last-child){display:none}.theme{margin-left:18px}}
 
 /* hero */
-.hero{padding-top:clamp(70px,11vw,150px);padding-bottom:clamp(70px,9vw,120px);display:grid;grid-template-columns:1.35fr 1fr;gap:6vw;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,92px);letter-spacing:-.015em}
+.hero{padding-top:clamp(70px,11vw,150px);padding-bottom:clamp(70px,9vw,120px);display:grid;grid-template-columns:1.5fr 1fr;gap:5vw;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,80px);letter-spacing:-.015em}
 .hero h1 i{color:var(--green)}
 .hero p{max-width:40ch;color:var(--soft);margin:28px 0 38px}
 .cta{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
@@ -73,7 +73,7 @@ section.block{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--rule)}
 .lab{border:1px solid var(--rule);background:var(--card);display:flex;flex-direction:column;transition:border-color .2s ease-out,transform .2s ease-out}
 .lab:hover{border-color:var(--ink);transform:translateY(-3px)}
 .lab .art{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--rule)}
-.lab .art img{width:52%}
+.lab .art{overflow:hidden;border-bottom:0}.lab .art img{width:100%;height:100%;object-fit:cover}
 .lab .txt{padding:26px 26px 28px}
 .lab h3{font-size:26px}
 .lab .who{margin:6px 0 18px;color:var(--soft);font-size:14px}
@@ -98,7 +98,24 @@ section.block{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--rule)}
 @media(max-width:820px){.contact{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--rule);padding:28px 0 34px;font-size:12px;letter-spacing:.08em;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .mark path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* professional motion */
+.lines .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.lines .ln>span{display:inline-block}
+.js .lines .ln>span{transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.js .lines.in .ln>span{transform:none}
+.lines .ln:nth-child(2)>span{transition-delay:.09s}.lines .ln:nth-child(3)>span{transition-delay:.18s}
+.js .hero .label,.js .hero p,.js .hero .cta{transition-delay:.35s}
+.row{position:relative;border-top-color:transparent!important}
+.row .hl{position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.1,1) .1s}
+.row.in .hl{transform:none}
+.row h3{transition:transform .25s ease-out}.row:hover h3{transform:translateX(8px)}
+.btn .ar,.go{display:inline-block}
+.btn .ar{transition:transform .2s ease-out;margin-left:6px}.btn:hover .ar{transform:translateX(4px)}
+.lab .art img{transition:transform .5s cubic-bezier(.2,.7,.1,1)}.lab:hover .art img{transform:scale(1.05)}
+.nav{transition:transform .35s ease-out,border-color .3s,background-color .3s}.nav.hide{transform:translateY(-100%)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .lines .ln>span{transform:none}.row .hl{transform:none}.js .mark path{stroke-dashoffset:0}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -111,44 +128,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main id="top">
 <div class="wrap hero">
   <div>
-    <div class="label rv">Desire Clothing Co. &nbsp;·&nbsp; Unjha &amp; Mehsana</div>
-    <h1 class="rv" style="margin-top:22px">Clothing for men, women <i>and kids.</i></h1>
-    <p class="rv">Picked for fit, fabric and finish. Three labels under one name, with outlets in Unjha and Mehsana.</p>
-    <div class="cta rv"><a class="btn" href="#outlets">Visit an outlet</a><a class="link u" href="https://wa.me/919428654977" target="_blank" rel="noopener">WhatsApp us</a></div>
+    <div class="label rv">Desire Clothing Co. &nbsp;·&nbsp; Est. 2010 &nbsp;·&nbsp; Unjha &amp; Mehsana</div>
+    <h1 class="lines" style="margin-top:22px"><span class="ln"><span>Clothing for</span></span><span class="ln"><span>men, women</span></span><span class="ln"><span><i>and kids.</i></span></span></h1>
+    <p class="rv">Picked for fit, fabric and finish. Dressing Unjha and Mehsana since 2010, with three labels under one name.</p>
+    <div class="cta rv"><a class="btn" href="#outlets">Visit an outlet <span class="ar">→</span></a><a class="link u" href="https://wa.me/919428654977" target="_blank" rel="noopener">WhatsApp us</a></div>
   </div>
   <div class="mark" aria-hidden="true"><svg viewBox="10 -50 127 100"><path d="M12.6,-47.4 H40 A48.4,47.4 0 0 1 40,47.4 H12.6 Z"/><path d="M137,-26.94 A47.4,47.4 0 1 0 137,26.94"/></svg></div>
 </div>
 
 <section class="block" id="labels"><div class="wrap">
-  <div class="head"><h2 class="rv">Our labels</h2><div class="label rv">Men · Women · Kids</div></div>
+  <div class="head"><h2 class="lines rvl"><span class="ln"><span>Our labels</span></span></h2><div class="label rv">Men · Women · Kids</div></div>
   <div class="labels">
     <a class="lab rv" href="https://instagram.com/desire_clothing_co" target="_blank" rel="noopener">
-      <div class="art"><img src="img/men-c.png" alt="Desire Clothing monogram"></div>
+      <div class="art"><img src="img/men-tile.jpg" alt="Desire Clothing monogram"></div>
       <div class="txt"><h3>Desire Clothing</h3><div class="who">Menswear</div><div class="ig"><span>@desire_clothing_co</span><span>↗</span></div></div>
     </a>
     <a class="lab rv" href="https://instagram.com/desire_closet_womans" target="_blank" rel="noopener">
-      <div class="art"><img src="img/women-c.png" alt="Desire Closet monogram"></div>
+      <div class="art"><img src="img/women-tile.jpg" alt="Desire Closet monogram"></div>
       <div class="txt"><h3>Desire Closet</h3><div class="who">Womenswear</div><div class="ig"><span>@desire_closet_womans</span><span>↗</span></div></div>
     </a>
     <a class="lab rv" href="https://instagram.com/desire_cubs_kids" target="_blank" rel="noopener">
-      <div class="art"><img src="img/kids-c.png" alt="Desire Cubs monogram"></div>
+      <div class="art"><img src="img/kids-tile.jpg" alt="Desire Cubs monogram"></div>
       <div class="txt"><h3>Desire Cubs</h3><div class="who">Kidswear</div><div class="ig"><span>@desire_cubs_kids</span><span>↗</span></div></div>
     </a>
   </div>
 </div></section>
 
 <section class="block" id="outlets"><div class="wrap">
-  <div class="head"><h2 class="rv">Outlets</h2><div class="label rv">Gujarat</div></div>
-  <div class="row rv"><h3>Unjha</h3><div class="ad">Jay Vijay Society Rd, Near Aadhar Mall, Unjha 384170</div><a class="go u" href="https://maps.google.com/?q=Desire+for+men's+Unjha" target="_blank" rel="noopener">Directions ↗</a></div>
-  <div class="row rv"><h3>Mehsana</h3><div class="ad">G-1, Stallion Highstreet, Opp. Kashi Vishwanath Temple, Mehsana 384002</div><a class="go u" href="https://maps.google.com/?q=Stallion+Highstreet+Mehsana" target="_blank" rel="noopener">Directions ↗</a></div>
-  <div class="row rv"><h3>Women &amp; Kids</h3><div class="ad">Address coming soon</div><a class="go u" href="https://maps.app.goo.gl/eZAjjiouK5K8yYc6A" target="_blank" rel="noopener">Directions ↗</a></div>
+  <div class="head"><h2 class="lines rvl"><span class="ln"><span>Outlets</span></span></h2><div class="label rv">Gujarat</div></div>
+  <div class="row rv"><i class="hl" aria-hidden="true"></i><h3>Unjha</h3><div class="ad">Jay Vijay Society Rd, Near Aadhar Mall, Unjha 384170</div><a class="go u" href="https://maps.google.com/?q=Desire+for+men's+Unjha" target="_blank" rel="noopener">Directions ↗</a></div>
+  <div class="row rv"><i class="hl" aria-hidden="true"></i><h3>Mehsana</h3><div class="ad">G-1, Stallion Highstreet, Opp. Kashi Vishwanath Temple, Mehsana 384002</div><a class="go u" href="https://maps.google.com/?q=Stallion+Highstreet+Mehsana" target="_blank" rel="noopener">Directions ↗</a></div>
+  <div class="row rv"><i class="hl" aria-hidden="true"></i><h3>Women &amp; Kids</h3><div class="ad">Address coming soon</div><a class="go u" href="https://maps.app.goo.gl/eZAjjiouK5K8yYc6A" target="_blank" rel="noopener">Directions ↗</a></div>
 </div></section>
 
 <section class="block" id="contact"><div class="wrap contact">
   <div>
     <div class="label rv">Contact</div>
     <a class="phone u rv" href="tel:+919428654977">+91 94286 54977</a>
-    <div class="cta rv"><a class="btn" href="https://wa.me/919428654977" target="_blank" rel="noopener">WhatsApp</a><a class="link u" style="text-transform:none;letter-spacing:.04em;font-size:14px" href="mailto:neel9428@gmail.com">neel9428@gmail.com</a></div>
+    <div class="cta rv"><a class="btn" href="https://wa.me/919428654977" target="_blank" rel="noopener">WhatsApp <span class="ar">→</span></a><a class="link u" style="text-transform:none;letter-spacing:.04em;font-size:14px" href="mailto:neel9428@gmail.com">neel9428@gmail.com</a></div>
   </div>
   <div class="list rv">
     <div><span>Men</span><a class="u" href="https://instagram.com/desire_clothing_co" target="_blank" rel="noopener">@desire_clothing_co</a></div>
@@ -158,15 +175,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Desire Clothing Co.</span><span>Unjha · Mehsana</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Desire Clothing Co. · Est. 2010</span><span>Unjha · Mehsana</span></div></footer>
 
 <script>
 const nav=document.getElementById('nav'),tb=document.getElementById('theme');
 function label(){tb.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}label();
-tb.addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('desire-theme',n)}catch(e){}label()});
-addEventListener('scroll',()=>nav.classList.toggle('line',scrollY>8),{passive:true});
+tb.addEventListener('click',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+const apply=()=>{document.documentElement.dataset.theme=n;try{localStorage.setItem('desire-theme',n)}catch(e){}label()};
+if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return}
+const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+document.startViewTransition(apply).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.2,.7,.1,1)',pseudoElement:'::view-transition-new(root)'}))});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('line',y>8);nav.classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.lines').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
